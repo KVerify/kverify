@@ -1,3 +1,6 @@
+@file:kotlin.jvm.JvmMultifileClass
+@file:kotlin.jvm.JvmName("RulesKt")
+
 package io.github.kverify.ruleset
 
 import io.github.kverify.core.ValidationPathSegment
