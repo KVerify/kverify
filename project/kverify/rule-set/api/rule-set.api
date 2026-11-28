@@ -1,8 +1,3 @@
-public final class io/github/kverify/ruleset/AnyRulesKt {
-	public static final fun notNull (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;)V
-	public static synthetic fun notNull$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;ILjava/lang/Object;)V
-}
-
 public final class io/github/kverify/ruleset/AtLeastViolation : io/github/kverify/core/ViolationWithPath {
 	public fun <init> (Ljava/lang/Comparable;Ljava/util/List;Ljava/lang/String;)V
 	public fun equals (Ljava/lang/Object;)Z
@@ -32,45 +27,6 @@ public final class io/github/kverify/ruleset/BetweenViolation : io/github/kverif
 	public fun getValidationPath ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
-}
-
-public final class io/github/kverify/ruleset/CharSequenceRulesKt {
-	public static final fun exactLength (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
-	public static synthetic fun exactLength$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun lengthBetween (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;)V
-	public static synthetic fun lengthBetween$default (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun maxLength (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
-	public static synthetic fun maxLength$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun minLength (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
-	public static synthetic fun minLength$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun notBlank (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;)V
-	public static synthetic fun notBlank$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;ILjava/lang/Object;)V
-}
-
-public final class io/github/kverify/ruleset/CollectionRulesKt {
-	public static final fun distinct (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;)V
-	public static synthetic fun distinct$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;ILjava/lang/Object;)V
-	public static final fun exactSize (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
-	public static synthetic fun exactSize$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun maxSize (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
-	public static synthetic fun maxSize$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun minSize (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
-	public static synthetic fun minSize$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
-	public static final fun sizeBetween (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;)V
-	public static synthetic fun sizeBetween$default (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;ILjava/lang/Object;)V
-}
-
-public final class io/github/kverify/ruleset/ComparableRulesKt {
-	public static final fun atLeast (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
-	public static synthetic fun atLeast$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
-	public static final fun atMost (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
-	public static synthetic fun atMost$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
-	public static final fun between (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/Comparable;Ljava/lang/String;)V
-	public static synthetic fun between$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
-	public static final fun greaterThan (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
-	public static synthetic fun greaterThan$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
-	public static final fun lessThan (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
-	public static synthetic fun lessThan$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
 }
 
 public final class io/github/kverify/ruleset/DistinctViolation : io/github/kverify/core/ViolationWithPath {
@@ -189,6 +145,41 @@ public final class io/github/kverify/ruleset/NotNullViolation : io/github/kverif
 	public fun getValidationPath ()Ljava/util/List;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/github/kverify/ruleset/RulesKt {
+	public static final fun atLeast (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
+	public static synthetic fun atLeast$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun atMost (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
+	public static synthetic fun atMost$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun between (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/Comparable;Ljava/lang/String;)V
+	public static synthetic fun between$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun distinct (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;)V
+	public static synthetic fun distinct$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun exactLength (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
+	public static synthetic fun exactLength$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun exactSize (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
+	public static synthetic fun exactSize$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun greaterThan (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
+	public static synthetic fun greaterThan$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun lengthBetween (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;)V
+	public static synthetic fun lengthBetween$default (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun lessThan (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;)V
+	public static synthetic fun lessThan$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/Comparable;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun maxLength (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
+	public static synthetic fun maxLength$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun maxSize (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
+	public static synthetic fun maxSize$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun minLength (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
+	public static synthetic fun minLength$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun minSize (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;)V
+	public static synthetic fun minSize$default (Lio/github/kverify/core/ValueValidationScope;ILjava/lang/String;ILjava/lang/Object;)V
+	public static final fun notBlank (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;)V
+	public static synthetic fun notBlank$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun notNull (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;)V
+	public static synthetic fun notNull$default (Lio/github/kverify/core/ValueValidationScope;Ljava/lang/String;ILjava/lang/Object;)V
+	public static final fun sizeBetween (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;)V
+	public static synthetic fun sizeBetween$default (Lio/github/kverify/core/ValueValidationScope;IILjava/lang/String;ILjava/lang/Object;)V
 }
 
 public final class io/github/kverify/ruleset/SizeBetweenViolation : io/github/kverify/core/ViolationWithPath {
