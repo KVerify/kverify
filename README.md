@@ -73,7 +73,8 @@ Every rule takes an optional `reason` that replaces the default one.
 
 ### Requirements
 
-- Kotlin 2.3.21 or later.
+- Kotlin 2.3 or later. On the JVM, Kotlin 2.2 or later, because a JVM compiler can read libraries built for the next
+  language version.
 - On the JVM, Java 8 or later.
 
 ### Gradle
