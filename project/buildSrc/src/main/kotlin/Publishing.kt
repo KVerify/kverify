@@ -5,7 +5,7 @@ import org.gradle.api.publish.maven.MavenPom
 infix fun <T : Any> Property<T>.set(value: T): Unit = this.set(value)
 
 fun MavenPom.configureMavenCentralMetadata(project: Project) {
-    name set project.name
+    name set "kverify-${project.name}"
     description set "KVerify - Kotlin Multiplatform validation library with a type-safe DSL"
     inceptionYear set "2024"
     url set LibrarySettings.GITHUB_URL
