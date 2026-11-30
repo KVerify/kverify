@@ -20,6 +20,9 @@ public final class io/github/kverify/core/IndexPathSegment : io/github/kverify/c
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface annotation class io/github/kverify/core/InternalForInheritanceKverifyApi : java/lang/annotation/Annotation {
+}
+
 public abstract interface annotation class io/github/kverify/core/KverifyDsl : java/lang/annotation/Annotation {
 }
 
