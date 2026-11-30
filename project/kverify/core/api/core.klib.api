@@ -6,6 +6,10 @@
 // - Show declarations: true
 
 // Library unique name: <io.github.kverify:core>
+open annotation class io.github.kverify.core/InternalForInheritanceKverifyApi : kotlin/Annotation { // io.github.kverify.core/InternalForInheritanceKverifyApi|null[0]
+    constructor <init>() // io.github.kverify.core/InternalForInheritanceKverifyApi.<init>|<init>(){}[0]
+}
+
 open annotation class io.github.kverify.core/KverifyDsl : kotlin/Annotation { // io.github.kverify.core/KverifyDsl|null[0]
     constructor <init>() // io.github.kverify.core/KverifyDsl.<init>|<init>(){}[0]
 }

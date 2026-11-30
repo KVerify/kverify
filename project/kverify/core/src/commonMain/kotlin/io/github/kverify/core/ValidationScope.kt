@@ -8,7 +8,22 @@ import kotlin.reflect.KProperty0
 @DslMarker
 public annotation class KverifyDsl
 
+/**
+ * Marks interfaces that can change in any release.
+ *
+ * KVerify can add members to such an interface, which breaks the implementations outside KVerify.
+ */
+@Target(AnnotationTarget.CLASS)
+@RequiresOptIn(
+    level = RequiresOptIn.Level.WARNING,
+    message =
+        "This KVerify interface can change in any release, which can break its implementations outside KVerify. " +
+            "If you need to implement it, describe your use case in https://github.com/KVerify/kverify/issues",
+)
+public annotation class InternalForInheritanceKverifyApi
+
 @KverifyDsl
+@SubclassOptInRequired(InternalForInheritanceKverifyApi::class)
 public interface ValidationScope {
     public val validationStrategy: ValidationStrategy
 
@@ -19,12 +34,14 @@ public interface ValidationScope {
     public fun <V> forValue(value: V): ValueValidationScope<V>
 }
 
+@SubclassOptInRequired(InternalForInheritanceKverifyApi::class)
 public interface ValueValidationScope<out V> : ValidationScope {
     public val value: V
 
     override fun plus(otherValidationContext: ValidationContext): ValueValidationScope<V>
 }
 
+@OptIn(InternalForInheritanceKverifyApi::class)
 private class ValidationScopeImpl(
     override val validationStrategy: ValidationStrategy,
     override val validationContext: ValidationContext,
@@ -43,6 +60,7 @@ private class ValidationScopeImpl(
         )
 }
 
+@OptIn(InternalForInheritanceKverifyApi::class)
 private class ValueValidationScopeImpl<V>(
     override val value: V,
     override val validationStrategy: ValidationStrategy,
