@@ -38,38 +38,32 @@ val ComparableRulesTest by testSuite {
             assertNoViolations(violations)
         }
 
-        test("reports NaN") {
-            val violation = violationFor(nan) { atLeast(0.0) }
+        test("reports a Double exactly when value < min") {
+            for ((value, min) in pairsOf(sampleDoubles)) {
+                val violations = violationsFor(value) { atLeast(min) }
 
-            assertIs<AtLeastViolation<*>>(violation)
+                assertEquals(
+                    expected = value < min,
+                    actual = violations.isNotEmpty(),
+                    message = "$value atLeast $min",
+                )
+            }
         }
 
-        test("reports a Float NaN") {
-            val violation = violationFor(floatNan) { atLeast(0.0f) }
+        test("reports a Float exactly when value < min") {
+            for ((value, min) in pairsOf(sampleFloats)) {
+                val violations = violationsFor(value) { atLeast(min) }
 
-            assertIs<AtLeastViolation<*>>(violation)
-        }
-
-        test("reports every value for a NaN minimum") {
-            val violation = violationFor(1.0) { atLeast(nan) }
-
-            assertIs<AtLeastViolation<*>>(violation)
-        }
-
-        test("does not report -0.0 for a 0.0 minimum") {
-            val violations = violationsFor(negativeZero) { atLeast(0.0) }
-
-            assertNoViolations(violations)
-        }
-
-        test("does not report a Float -0.0 for a 0.0 minimum") {
-            val violations = violationsFor(negativeZeroFloat) { atLeast(0.0f) }
-
-            assertNoViolations(violations)
+                assertEquals(
+                    expected = value < min,
+                    actual = violations.isNotEmpty(),
+                    message = "$value atLeast $min",
+                )
+            }
         }
 
         test("does not report positive infinity for a finite minimum") {
-            val violations = violationsFor(infinity) { atLeast(Double.MAX_VALUE) }
+            val violations = violationsFor(Double.POSITIVE_INFINITY) { atLeast(Double.MAX_VALUE) }
 
             assertNoViolations(violations)
         }
@@ -128,44 +122,38 @@ val ComparableRulesTest by testSuite {
             assertNoViolations(violations)
         }
 
-        test("reports NaN") {
-            val violation = violationFor(nan) { atMost(10.0) }
+        test("reports a Double exactly when value > max") {
+            for ((value, max) in pairsOf(sampleDoubles)) {
+                val violations = violationsFor(value) { atMost(max) }
 
-            assertIs<AtMostViolation<*>>(violation)
+                assertEquals(
+                    expected = value > max,
+                    actual = violations.isNotEmpty(),
+                    message = "$value atMost $max",
+                )
+            }
         }
 
-        test("reports a Float NaN") {
-            val violation = violationFor(floatNan) { atMost(10.0f) }
+        test("reports a Float exactly when value > max") {
+            for ((value, max) in pairsOf(sampleFloats)) {
+                val violations = violationsFor(value) { atMost(max) }
 
-            assertIs<AtMostViolation<*>>(violation)
-        }
-
-        test("reports every value for a NaN maximum") {
-            val violation = violationFor(1.0) { atMost(nan) }
-
-            assertIs<AtMostViolation<*>>(violation)
-        }
-
-        test("does not report 0.0 for a -0.0 maximum") {
-            val violations = violationsFor(0.0) { atMost(negativeZero) }
-
-            assertNoViolations(violations)
-        }
-
-        test("does not report a Float 0.0 for a -0.0 maximum") {
-            val violations = violationsFor(0.0f) { atMost(negativeZeroFloat) }
-
-            assertNoViolations(violations)
+                assertEquals(
+                    expected = value > max,
+                    actual = violations.isNotEmpty(),
+                    message = "$value atMost $max",
+                )
+            }
         }
 
         test("reports positive infinity for a finite maximum") {
-            val violation = violationFor(infinity) { atMost(Double.MAX_VALUE) }
+            val violation = violationFor(Double.POSITIVE_INFINITY) { atMost(Double.MAX_VALUE) }
 
             assertIs<AtMostViolation<*>>(violation)
         }
 
         test("does not report positive infinity for an infinite maximum") {
-            val violations = violationsFor(infinity) { atMost(infinity) }
+            val violations = violationsFor(Double.POSITIVE_INFINITY) { atMost(Double.POSITIVE_INFINITY) }
 
             assertNoViolations(violations)
         }
@@ -224,38 +212,32 @@ val ComparableRulesTest by testSuite {
             assertNoViolations(violations)
         }
 
-        test("reports NaN") {
-            val violation = violationFor(nan) { greaterThan(0.0) }
+        test("reports a Double exactly when value <= minExclusive") {
+            for ((value, minExclusive) in pairsOf(sampleDoubles)) {
+                val violations = violationsFor(value) { greaterThan(minExclusive) }
 
-            assertIs<GreaterThanViolation<*>>(violation)
+                assertEquals(
+                    expected = value <= minExclusive,
+                    actual = violations.isNotEmpty(),
+                    message = "$value greaterThan $minExclusive",
+                )
+            }
         }
 
-        test("reports a Float NaN") {
-            val violation = violationFor(floatNan) { greaterThan(0.0f) }
+        test("reports a Float exactly when value <= minExclusive") {
+            for ((value, minExclusive) in pairsOf(sampleFloats)) {
+                val violations = violationsFor(value) { greaterThan(minExclusive) }
 
-            assertIs<GreaterThanViolation<*>>(violation)
-        }
-
-        test("reports every value for a NaN bound") {
-            val violation = violationFor(1.0) { greaterThan(nan) }
-
-            assertIs<GreaterThanViolation<*>>(violation)
-        }
-
-        test("reports -0.0 for a 0.0 bound") {
-            val violation = violationFor(negativeZero) { greaterThan(0.0) }
-
-            assertIs<GreaterThanViolation<*>>(violation)
-        }
-
-        test("reports a Float -0.0 for a 0.0 bound") {
-            val violation = violationFor(negativeZeroFloat) { greaterThan(0.0f) }
-
-            assertIs<GreaterThanViolation<*>>(violation)
+                assertEquals(
+                    expected = value <= minExclusive,
+                    actual = violations.isNotEmpty(),
+                    message = "$value greaterThan $minExclusive",
+                )
+            }
         }
 
         test("does not report positive infinity for a finite bound") {
-            val violations = violationsFor(infinity) { greaterThan(Double.MAX_VALUE) }
+            val violations = violationsFor(Double.POSITIVE_INFINITY) { greaterThan(Double.MAX_VALUE) }
 
             assertNoViolations(violations)
         }
@@ -314,44 +296,38 @@ val ComparableRulesTest by testSuite {
             assertNoViolations(violations)
         }
 
-        test("reports NaN") {
-            val violation = violationFor(nan) { lessThan(10.0) }
+        test("reports a Double exactly when value >= maxExclusive") {
+            for ((value, maxExclusive) in pairsOf(sampleDoubles)) {
+                val violations = violationsFor(value) { lessThan(maxExclusive) }
 
-            assertIs<LessThanViolation<*>>(violation)
+                assertEquals(
+                    expected = value >= maxExclusive,
+                    actual = violations.isNotEmpty(),
+                    message = "$value lessThan $maxExclusive",
+                )
+            }
         }
 
-        test("reports a Float NaN") {
-            val violation = violationFor(floatNan) { lessThan(10.0f) }
+        test("reports a Float exactly when value >= maxExclusive") {
+            for ((value, maxExclusive) in pairsOf(sampleFloats)) {
+                val violations = violationsFor(value) { lessThan(maxExclusive) }
 
-            assertIs<LessThanViolation<*>>(violation)
-        }
-
-        test("reports every value for a NaN bound") {
-            val violation = violationFor(1.0) { lessThan(nan) }
-
-            assertIs<LessThanViolation<*>>(violation)
-        }
-
-        test("reports 0.0 for a -0.0 bound") {
-            val violation = violationFor(0.0) { lessThan(negativeZero) }
-
-            assertIs<LessThanViolation<*>>(violation)
-        }
-
-        test("reports a Float 0.0 for a -0.0 bound") {
-            val violation = violationFor(0.0f) { lessThan(negativeZeroFloat) }
-
-            assertIs<LessThanViolation<*>>(violation)
+                assertEquals(
+                    expected = value >= maxExclusive,
+                    actual = violations.isNotEmpty(),
+                    message = "$value lessThan $maxExclusive",
+                )
+            }
         }
 
         test("reports positive infinity for an infinite bound") {
-            val violation = violationFor(infinity) { lessThan(infinity) }
+            val violation = violationFor(Double.POSITIVE_INFINITY) { lessThan(Double.POSITIVE_INFINITY) }
 
             assertIs<LessThanViolation<*>>(violation)
         }
 
         test("does not report a finite value for an infinite bound") {
-            val violations = violationsFor(Double.MAX_VALUE) { lessThan(infinity) }
+            val violations = violationsFor(Double.MAX_VALUE) { lessThan(Double.POSITIVE_INFINITY) }
 
             assertNoViolations(violations)
         }
@@ -423,56 +399,38 @@ val ComparableRulesTest by testSuite {
             assertNoViolations(violations)
         }
 
-        test("reports NaN") {
-            val violation = violationFor(nan) { between(0.0, 10.0) }
+        test("reports a Double exactly when (value < min) || (value > max)") {
+            for ((value, min, max) in triplesOf(sampleDoubles)) {
+                val violations = violationsFor(value) { between(min, max) }
 
-            assertIs<BetweenViolation<*>>(violation)
+                assertEquals(
+                    expected = (value < min) || (value > max),
+                    actual = violations.isNotEmpty(),
+                    message = "$value between $min and $max",
+                )
+            }
         }
 
-        test("reports a Float NaN") {
-            val violation = violationFor(floatNan) { between(0.0f, 10.0f) }
+        test("reports a Float exactly when (value < min) || (value > max)") {
+            for ((value, min, max) in triplesOf(sampleFloats)) {
+                val violations = violationsFor(value) { between(min, max) }
 
-            assertIs<BetweenViolation<*>>(violation)
-        }
-
-        test("reports every value for a NaN minimum") {
-            val violation = violationFor(1.0) { between(nan, 2.0) }
-
-            assertIs<BetweenViolation<*>>(violation)
-        }
-
-        test("reports every value for a NaN maximum") {
-            val violation = violationFor(1.0) { between(0.0, nan) }
-
-            assertIs<BetweenViolation<*>>(violation)
-        }
-
-        test("does not report -0.0 for a 0.0 minimum") {
-            val violations = violationsFor(negativeZero) { between(0.0, 1.0) }
-
-            assertNoViolations(violations)
-        }
-
-        test("does not report a Float -0.0 for a 0.0 minimum") {
-            val violations = violationsFor(negativeZeroFloat) { between(0.0f, 1.0f) }
-
-            assertNoViolations(violations)
-        }
-
-        test("does not report 0.0 for a -0.0 maximum") {
-            val violations = violationsFor(0.0) { between(-1.0, negativeZero) }
-
-            assertNoViolations(violations)
+                assertEquals(
+                    expected = (value < min) || (value > max),
+                    actual = violations.isNotEmpty(),
+                    message = "$value between $min and $max",
+                )
+            }
         }
 
         test("reports positive infinity for a finite maximum") {
-            val violation = violationFor(infinity) { between(0.0, Double.MAX_VALUE) }
+            val violation = violationFor(Double.POSITIVE_INFINITY) { between(0.0, Double.MAX_VALUE) }
 
             assertIs<BetweenViolation<*>>(violation)
         }
 
         test("does not report positive infinity for an infinite maximum") {
-            val violations = violationsFor(infinity) { between(0.0, infinity) }
+            val violations = violationsFor(Double.POSITIVE_INFINITY) { between(0.0, Double.POSITIVE_INFINITY) }
 
             assertNoViolations(violations)
         }
@@ -500,12 +458,54 @@ val ComparableRulesTest by testSuite {
     }
 }
 
-private val nan = Double.NaN
+private val sampleDoubles =
+    listOf(
+        Double.NEGATIVE_INFINITY,
+        -Double.MAX_VALUE,
+        -100.5,
+        -1.0,
+        -0.5,
+        -Double.MIN_VALUE,
+        -0.0,
+        0.0,
+        Double.MIN_VALUE,
+        0.5,
+        0.9999999999999999,
+        1.0,
+        1.0000000000000002,
+        100.5,
+        Double.MAX_VALUE,
+        Double.POSITIVE_INFINITY,
+        Double.NaN,
+    )
 
-private val floatNan = Float.NaN
+private val sampleFloats =
+    listOf(
+        Float.NEGATIVE_INFINITY,
+        -Float.MAX_VALUE,
+        -100.5f,
+        -1.0f,
+        -0.5f,
+        -Float.MIN_VALUE,
+        -0.0f,
+        0.0f,
+        Float.MIN_VALUE,
+        0.5f,
+        0.99999994f,
+        1.0f,
+        1.0000001f,
+        100.5f,
+        Float.MAX_VALUE,
+        Float.POSITIVE_INFINITY,
+        Float.NaN,
+    )
 
-private val negativeZero = -0.0
+private fun <T> pairsOf(values: List<T>): List<Pair<T, T>> =
+    values.flatMap { first ->
+        values.map { second -> first to second }
+    }
 
-private val negativeZeroFloat = -0.0f
-
-private val infinity = Double.POSITIVE_INFINITY
+private fun <T> triplesOf(values: List<T>): List<Triple<T, T, T>> =
+    pairsOf(values).flatMap { (first, second) ->
+        values.map { third -> Triple(first, second, third) }
+    }

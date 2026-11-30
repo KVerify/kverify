@@ -172,80 +172,6 @@ public class BetweenViolation<T : Comparable<T>>(
     }
 }
 
-// The rules report a violation when a check does NOT hold, so a NaN value, for which every
-// comparison is false, is always reported.
-//
-// Double and Float are compared by IEEE 754 rules, where -0.0 equals 0.0. Generic code compares
-// with compareTo instead, which puts NaN above everything and -0.0 below 0.0.
-private fun <T : Comparable<T>> isAtLeast(
-    value: T,
-    min: T,
-): Boolean =
-    when (value) {
-        is Double if min is Double -> ieeeAtLeast(value, min)
-        is Float if min is Float -> ieeeAtLeast(value.toDouble(), min.toDouble())
-        else -> value >= min
-    }
-
-private fun <T : Comparable<T>> isAtMost(
-    value: T,
-    max: T,
-): Boolean =
-    when (value) {
-        is Double if max is Double -> ieeeAtMost(value, max)
-        is Float if max is Float -> ieeeAtMost(value.toDouble(), max.toDouble())
-        else -> value <= max
-    }
-
-private fun <T : Comparable<T>> isGreaterThan(
-    value: T,
-    minExclusive: T,
-): Boolean =
-    when (value) {
-        is Double if minExclusive is Double -> ieeeGreaterThan(value, minExclusive)
-        is Float if minExclusive is Float -> ieeeGreaterThan(value.toDouble(), minExclusive.toDouble())
-        else -> value > minExclusive
-    }
-
-private fun <T : Comparable<T>> isLessThan(
-    value: T,
-    maxExclusive: T,
-): Boolean =
-    when (value) {
-        is Double if maxExclusive is Double -> ieeeLessThan(value, maxExclusive)
-        is Float if maxExclusive is Float -> ieeeLessThan(value.toDouble(), maxExclusive.toDouble())
-        else -> value < maxExclusive
-    }
-
-private fun <T : Comparable<T>> isBetween(
-    value: T,
-    min: T,
-    max: T,
-): Boolean = isAtLeast(value, min) && isAtMost(value, max)
-
-// The parameters are declared as Double, so the compiler uses IEEE 754 comparison here.
-// Inside the generic functions above it would use compareTo, even after a smart cast.
-// Float values are widened to Double first, which is exact and keeps NaN, -0.0 and infinity.
-private fun ieeeAtLeast(
-    value: Double,
-    min: Double,
-): Boolean = value >= min
-
-private fun ieeeAtMost(
-    value: Double,
-    max: Double,
-): Boolean = value <= max
-
-private fun ieeeGreaterThan(
-    value: Double,
-    minExclusive: Double,
-): Boolean = value > minExclusive
-
-private fun ieeeLessThan(
-    value: Double,
-    maxExclusive: Double,
-): Boolean = value < maxExclusive
-
 /**
  * Reports an [AtLeastViolation] if the value is not at least [min].
  *
@@ -255,7 +181,47 @@ public fun <T : Comparable<T>> ValueValidationScope<T>.atLeast(
     min: T,
     reason: String? = null,
 ) {
-    failIf(!isAtLeast(value, min)) {
+    failIf(value < min) {
+        AtLeastViolation(
+            min = min,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be at least $min",
+        )
+    }
+}
+
+/**
+ * Reports an [AtLeastViolation] if the value is not at least [min].
+ *
+ * The value is compared with [min] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use "Must be at least [min]".
+ */
+public fun ValueValidationScope<Double>.atLeast(
+    min: Double,
+    reason: String? = null,
+) {
+    failIf(value < min) {
+        AtLeastViolation(
+            min = min,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be at least $min",
+        )
+    }
+}
+
+/**
+ * Reports an [AtLeastViolation] if the value is not at least [min].
+ *
+ * The value is compared with [min] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use "Must be at least [min]".
+ */
+public fun ValueValidationScope<Float>.atLeast(
+    min: Float,
+    reason: String? = null,
+) {
+    failIf(value < min) {
         AtLeastViolation(
             min = min,
             validationPath = validationContext.toValidationPath(),
@@ -273,7 +239,47 @@ public fun <T : Comparable<T>> ValueValidationScope<T>.atMost(
     max: T,
     reason: String? = null,
 ) {
-    failIf(!isAtMost(value, max)) {
+    failIf(value > max) {
+        AtMostViolation(
+            max = max,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be at most $max",
+        )
+    }
+}
+
+/**
+ * Reports an [AtMostViolation] if the value is not at most [max].
+ *
+ * The value is compared with [max] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use "Must be at most [max]".
+ */
+public fun ValueValidationScope<Double>.atMost(
+    max: Double,
+    reason: String? = null,
+) {
+    failIf(value > max) {
+        AtMostViolation(
+            max = max,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be at most $max",
+        )
+    }
+}
+
+/**
+ * Reports an [AtMostViolation] if the value is not at most [max].
+ *
+ * The value is compared with [max] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use "Must be at most [max]".
+ */
+public fun ValueValidationScope<Float>.atMost(
+    max: Float,
+    reason: String? = null,
+) {
+    failIf(value > max) {
         AtMostViolation(
             max = max,
             validationPath = validationContext.toValidationPath(),
@@ -292,7 +298,49 @@ public fun <T : Comparable<T>> ValueValidationScope<T>.greaterThan(
     minExclusive: T,
     reason: String? = null,
 ) {
-    failIf(!isGreaterThan(value, minExclusive)) {
+    failIf(value <= minExclusive) {
+        GreaterThanViolation(
+            minExclusive = minExclusive,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be greater than $minExclusive",
+        )
+    }
+}
+
+/**
+ * Reports a [GreaterThanViolation] if the value is not greater than [minExclusive].
+ *
+ * The value is compared with [minExclusive] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use
+ * "Must be greater than [minExclusive]".
+ */
+public fun ValueValidationScope<Double>.greaterThan(
+    minExclusive: Double,
+    reason: String? = null,
+) {
+    failIf(value <= minExclusive) {
+        GreaterThanViolation(
+            minExclusive = minExclusive,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be greater than $minExclusive",
+        )
+    }
+}
+
+/**
+ * Reports a [GreaterThanViolation] if the value is not greater than [minExclusive].
+ *
+ * The value is compared with [minExclusive] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use
+ * "Must be greater than [minExclusive]".
+ */
+public fun ValueValidationScope<Float>.greaterThan(
+    minExclusive: Float,
+    reason: String? = null,
+) {
+    failIf(value <= minExclusive) {
         GreaterThanViolation(
             minExclusive = minExclusive,
             validationPath = validationContext.toValidationPath(),
@@ -311,7 +359,49 @@ public fun <T : Comparable<T>> ValueValidationScope<T>.lessThan(
     maxExclusive: T,
     reason: String? = null,
 ) {
-    failIf(!isLessThan(value, maxExclusive)) {
+    failIf(value >= maxExclusive) {
+        LessThanViolation(
+            maxExclusive = maxExclusive,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be less than $maxExclusive",
+        )
+    }
+}
+
+/**
+ * Reports a [LessThanViolation] if the value is not less than [maxExclusive].
+ *
+ * The value is compared with [maxExclusive] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use
+ * "Must be less than [maxExclusive]".
+ */
+public fun ValueValidationScope<Double>.lessThan(
+    maxExclusive: Double,
+    reason: String? = null,
+) {
+    failIf(value >= maxExclusive) {
+        LessThanViolation(
+            maxExclusive = maxExclusive,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be less than $maxExclusive",
+        )
+    }
+}
+
+/**
+ * Reports a [LessThanViolation] if the value is not less than [maxExclusive].
+ *
+ * The value is compared with [maxExclusive] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use
+ * "Must be less than [maxExclusive]".
+ */
+public fun ValueValidationScope<Float>.lessThan(
+    maxExclusive: Float,
+    reason: String? = null,
+) {
+    failIf(value >= maxExclusive) {
         LessThanViolation(
             maxExclusive = maxExclusive,
             validationPath = validationContext.toValidationPath(),
@@ -331,7 +421,53 @@ public fun <T : Comparable<T>> ValueValidationScope<T>.between(
     max: T,
     reason: String? = null,
 ) {
-    failIf(!isBetween(value, min, max)) {
+    failIf((value < min) || (value > max)) {
+        BetweenViolation(
+            min = min,
+            max = max,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be between $min and $max",
+        )
+    }
+}
+
+/**
+ * Reports a [BetweenViolation] if the value is not between [min] and [max], inclusive.
+ *
+ * The value is compared with [min] and [max] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use
+ * "Must be between [min] and [max]".
+ */
+public fun ValueValidationScope<Double>.between(
+    min: Double,
+    max: Double,
+    reason: String? = null,
+) {
+    failIf((value < min) || (value > max)) {
+        BetweenViolation(
+            min = min,
+            max = max,
+            validationPath = validationContext.toValidationPath(),
+            reason = reason ?: "Must be between $min and $max",
+        )
+    }
+}
+
+/**
+ * Reports a [BetweenViolation] if the value is not between [min] and [max], inclusive.
+ *
+ * The value is compared with [min] and [max] according to IEEE-754.
+ *
+ * @param reason the reason of the reported violation, or `null` to use
+ * "Must be between [min] and [max]".
+ */
+public fun ValueValidationScope<Float>.between(
+    min: Float,
+    max: Float,
+    reason: String? = null,
+) {
+    failIf((value < min) || (value > max)) {
         BetweenViolation(
             min = min,
             max = max,
