@@ -74,6 +74,14 @@ val ValidationContextElementTest by testSuite {
 
             assertSame(element, result)
         }
+
+        test("with another key that get finds returns EmptyValidationContext") {
+            val element = FirstAndSecondKeyElement()
+
+            val result = element.minusKey(SecondKey)
+
+            assertSame(EmptyValidationContext, result)
+        }
     }
 
     testSuite("iterator") {
@@ -163,6 +171,17 @@ private object SecondKey : ValidationContext.Key<SecondElement> {
         oldElement: ValidationContext.Element,
         newElement: ValidationContext.Element,
     ): ValidationContext.Element = newElement
+}
+
+private class FirstAndSecondKeyElement : ValidationContext.Element {
+    override val key: ValidationContext.Key<*> = FirstKey
+
+    override fun <E : ValidationContext.Element> get(key: ValidationContext.Key<E>): E? {
+        if (key != FirstKey && key != SecondKey) return null
+
+        @Suppress("UNCHECKED_CAST")
+        return this as E
+    }
 }
 
 private fun elementsOf(context: ValidationContext): List<ValidationContext.Element> {

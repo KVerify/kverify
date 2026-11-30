@@ -44,7 +44,7 @@ public interface ValidationContext {
             }
 
         override fun minusKey(key: Key<*>): ValidationContext =
-            if (this.key == key) {
+            if (this[key] != null) {
                 EmptyValidationContext
             } else {
                 this
