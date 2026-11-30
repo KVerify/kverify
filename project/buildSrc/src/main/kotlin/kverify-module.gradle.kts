@@ -17,9 +17,7 @@ kotlin {
     applyKverifyMultiplatformDefaults()
 
     @OptIn(ExperimentalAbiValidation::class)
-    abiValidation {
-        enabled = true
-    }
+    abiValidation()
 
     sourceSets {
         commonTest.dependencies {
