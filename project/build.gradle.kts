@@ -5,5 +5,4 @@ allprojects {
     }
 
     group = LibrarySettings.GROUP
-    version = LibrarySettings.VERSION
 }
