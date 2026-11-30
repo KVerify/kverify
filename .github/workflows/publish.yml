@@ -39,10 +39,15 @@ jobs:
 
       - name: Publish to Maven Central
         run: |
+          VERSION_ARGUMENT=""
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            VERSION_ARGUMENT="-Pversion=${{ github.ref_name }}"
+          fi
+
           if [ "${{ inputs.dry_run }}" = "true" ]; then
-            cd project && ./gradlew publishToMavenLocal --no-daemon --no-configuration-cache --stacktrace
+            cd project && ./gradlew publishToMavenLocal $VERSION_ARGUMENT --no-daemon --no-configuration-cache --stacktrace
           else
-            cd project && ./gradlew publishAndReleaseToMavenCentral --no-daemon --no-configuration-cache --stacktrace
+            cd project && ./gradlew publishAndReleaseToMavenCentral $VERSION_ARGUMENT --no-daemon --no-configuration-cache --stacktrace
           fi
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
