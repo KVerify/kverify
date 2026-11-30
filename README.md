@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-    <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/kotlin-2.3.21-blue.svg?logo=kotlin" alt="Kotlin"></a>
+    <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/kotlin-2.4.21-blue.svg?logo=kotlin" alt="Kotlin"></a>
     <a href="https://central.sonatype.com/namespace/io.github.kverify"><img src="https://img.shields.io/maven-central/v/io.github.kverify/kverify-core" alt="Maven Central"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat" alt="GitHub license"></a>
 </p>
@@ -73,7 +73,7 @@ Every rule takes an optional `reason` that replaces the default one.
 
 ### Requirements
 
-- Kotlin 2.3 or later. On the JVM, Kotlin 2.2 or later, because a JVM compiler can read libraries built for the next
+- Kotlin 2.4 or later. On the JVM, Kotlin 2.3 or later, because a JVM compiler can read libraries built for the next
   language version.
 - On the JVM, Java 8 or later.
 
