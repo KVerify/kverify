@@ -67,11 +67,11 @@ dokka {
 
         val repositoryRoot = rootProject.projectDir.parentFile
         val modulePath = projectDir.relativeTo(repositoryRoot).invariantSeparatorsPath
-        val branchUrl = "${LibrarySettings.GITHUB_URL}/tree/${LibrarySettings.GITHUB_BRANCH}"
+        val releaseUrl = "${LibrarySettings.GITHUB_URL}/blob/${project.version}"
 
         sourceLink {
             localDirectory.set(projectDir.resolve("src"))
-            remoteUrl("$branchUrl/$modulePath/src")
+            remoteUrl("$releaseUrl/$modulePath/src")
             remoteLineSuffix.set("#L")
         }
     }

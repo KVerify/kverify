@@ -3,7 +3,6 @@ object LibrarySettings {
 
     const val GITHUB_ORG = "kverify"
     const val GITHUB_REPO = "kverify"
-    const val GITHUB_BRANCH = "main"
 
     const val GITHUB_URL = "https://github.com/$GITHUB_ORG/$GITHUB_REPO"
 }
